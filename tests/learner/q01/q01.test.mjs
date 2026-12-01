@@ -3,31 +3,40 @@ import assert from 'node:assert/strict';
 import { normalizeDraft } from '../../../exercises/Q01.ts';
 
 
-test('测试用例1', () => {
+test('标题超过字符限制', () => {
     const input = {
         title: '12345806805392786983786488jiehjjnjsnjgnejkrjoi2uo90vub sou891hvi 3u1oo9',
         description: '测试标题',
         category: 'support',
     };
-    assert.deepEqual(normalizeDraft(input));
+    assert.deepEqual(normalizeDraft(input), {
+        value: null,
+        errors: [{ field: 'title', code: 'INVALID' }],
+    });
 });
 
 
-test('测试用例2', () => {
+test('description包含非法字符', () => {
     const input = {
         title: '测试详情',
         description: '秘鲁秘鲁😊    ',
         category: 'support',
     };
-    assert.deepEqual(normalizeDraft(input));
+    assert.deepEqual(normalizeDraft(input), {
+        value: null,
+        errors: [{ field: 'description', code: 'INVALID' }],
+    });
 });
 
 
-test('测试用例3', () => {
+test('非法分类', () => {
     const input = {
         title: '测试3',
         description: '测试3',
         category: '秘鲁',
     };
-    assert.deepEqual(normalizeDraft(input));
+    assert.deepEqual(normalizeDraft(input), {
+        value: null,
+        errors: [{ field: 'category', code: 'INVALID' }],
+    });
 });

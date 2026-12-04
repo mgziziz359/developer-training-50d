@@ -10,28 +10,30 @@ export function normalizeDraft(draft: Record<string, unknown>):
   const errors: { field: string; code: string }[] = [];
    if (typeof draft.title !== 'string')
   {
-    errors.push( {field: 'title' , code: 'INVALID_TYPE'});
+    errors.push( {field: 'title' , code: 'INVALID'});
   }
   else
   {
-    const title = Array.from(draft.title).length;
-    if (title > 60 || title < 1)
+    const title = draft.title.trim();
+    const len = Array.from(title).length;
+    if (len > 60 || len < 1)
     {
-      errors.push({field: 'title', code: 'INVALID_LENGTH'});
+      errors.push({field: 'title', code: 'INVALID'});
     }
   }
 
 
   if (typeof draft.description !== 'string')
   {
-    errors.push({field: 'descripition' , code:'INVALID_TYPE'});
+    errors.push({field: 'description' , code:'INVALID'});
   }
   else
   {
-    const description = Array.from(draft.description).length;
-    if (description > 1000 || description <1)
+    const description = draft.description.trim();
+    const descriptionLength = Array.from(description).length;
+    if (descriptionLength > 1000 || descriptionLength < 1)
     {
-      errors.push({field: 'description',code: 'INVALID_LENGTH'});
+      errors.push({field: 'description',code: 'INVALID'});
     }
   }
 
@@ -39,7 +41,7 @@ export function normalizeDraft(draft: Record<string, unknown>):
   const categories = ['support' ,'billing', 'other'];
   if (typeof draft.category !== 'string')
   {
-    errors.push({field: 'category' , code:'INVALID_TYPE'});
+    errors.push({field: 'category' , code:'INVALID'});
   }
   else
   {
@@ -48,11 +50,26 @@ export function normalizeDraft(draft: Record<string, unknown>):
   }
 }
 
+if (errors.length > 0){
+  return {
+    value: null, errors
+  };
+
+}
+else{
+  return {
+    value:{
+      title: (draft.title as string).trim(),
+      description: (draft.description as string).trim(),
+      category: draft.category as string,
+    },
+    errors:[],
+  };
+}
 
 
 
 
- return { value: null, errors };
 
-//throw new Error('Q01 尚未实现');
+throw new Error('Q01 尚未实现');
 }

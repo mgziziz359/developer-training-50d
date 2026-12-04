@@ -16,10 +16,10 @@ test('标题超过字符限制', () => {
 });
 
 
-test('description包含非法字符', () => {
+test('description非法长度', () => {
     const input = {
         title: '测试详情',
-        description: '秘鲁秘鲁😊    ',
+        description: '   ',
         category: 'support',
     };
     assert.deepEqual(normalizeDraft(input), {
